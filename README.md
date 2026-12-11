@@ -21,6 +21,24 @@ The analysis is structured into multiple robust phases, managed via `cooltools` 
 - `phase-h3/`: Contains `run_matrix_gen.py` for `.mcool` generation.
 - `phase-h4/`: Contains `run_compartment_analysis.py` for A/B compartment calculations.
 - `phase-h5/`: Contains `run_insulation_analysis.py` for TAD boundary calling.
+- `phase-h6/`: Core QTL-to-Gene execution scripts:
+  - `run_01_cp1_manifest.py`: Imports Paper1 final PE-loops (15,085), generates manifest and QC summary.
+  - `run_02_cp1_anchor_bed.py`: Extracts loop anchors into BED formats (all, midpoints, 5kb windows).
+  - `run_03_cp1_apa_validation.py`: Performs 25kb global APA pileup via cooltools.
+  - `run_03b_apa_resolution_matched.py`: Resolution-matched APA pileup for loop verification.
+  - `run_04_cp2_qtl_fetch.py`: Downloads Rat QTL database bypassing SSL certificate issues. (Source URL: `https://download.rgd.mcw.edu/pub/data_release/QTLS_RAT.txt`)
+  - `run_05_cp2_qtl_harmonize.py`: Extracts rn7 coordinates and splits QTLs into Primary (<10Mb) and Secondary (>=10Mb) BEDs.
+  - `run_06_cp2_trait_mapping.py`: Maps QTL traits to predefined disease/phenotype domains (e.g., cardiovascular, metabolic).
+  - `run_07_cp3_fetch_genes.py`: Downloads Ensembl rn7 GTF and creates Gene/TSS BEDs.
+  - `run_08_cp3_nearest_tss.py`: Maps QTLs to their nearest TSS based on 1D distance.
+  - `run_09_cp3_interval_genes.py`: Maps all genes within QTL intervals, plus distance-weighted extensions (±1Mb).
+  - `run_10_cp4_qtl_loop_intersect.py`: Maps QTLs to target genes via 3D chromatin PE-loops.
+  - `run_11_cp4_compare_baselines.py`: Compares 3D targets against 1D positional baselines to identify novel distal targets.
+  - `run_12_cp5_generate_nulls_matched.py`: Generates 1,000 empirical null intervals per QTL, perfectly matched by chromosome length, interval size, and gene density (TSS count +/- 20%).
+  - `run_13_cp5_permutation_test.py`: Intersects 263,000 null intervals against PE loops to calculate empirical p-values and enrichment for 3D topology.
+  - `run_14_cp6_fetch_epigenomics.py`: Lifts over ATAC-seq peak data (rn6 to rn7) and intersects with target promoters to validate open chromatin status.
+  - `run_15_cp6_fetch_conservation.py`: Script to query remote phastCons bigWig tracks for target conservation (Note: phastCons support for rn7 is currently limited).
+  - `run_16_cp6_fetch_gwas_ortholog.py`: Maps Rat target genes to Human orthologs (MGI) for downstream Human GWAS validation.
 
 ## Key Considerations
 - Replicates are not available; thus, all comparative and differential architecture claims are conservatively framed using "candidate" language.
